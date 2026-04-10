@@ -1,0 +1,154 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a2e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* ── Calculator shell ── */
+.calculator {
+  width: 320px;
+  border-radius: 28px;
+  background: #16213e;
+  box-shadow:
+    0 32px 64px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+/* ── Display ── */
+.display {
+  padding: 24px 24px 12px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 4px;
+  background: linear-gradient(180deg, #0f3460 0%, #16213e 100%);
+}
+
+.display__expression {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.4);
+  min-height: 22px;
+  word-break: break-all;
+  text-align: right;
+}
+
+.display__current {
+  font-size: 52px;
+  font-weight: 300;
+  color: #ffffff;
+  letter-spacing: -1px;
+  word-break: break-all;
+  text-align: right;
+  line-height: 1;
+  transition: font-size 0.1s ease;
+}
+
+.display__current.shrink {
+  font-size: 36px;
+}
+
+/* ── Keypad ── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px;
+}
+
+/* ── Base button ── */
+.btn {
+  border: none;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 400;
+  color: #ffffff;
+  background: #1a1a2e;
+  padding: 0;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s ease, transform 0.08s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  background: #252545;
+}
+
+.btn:active {
+  background: #2e2e55;
+  transform: scale(0.94);
+}
+
+/* ── Function buttons (AC, +/−, %) ── */
+.btn--fn {
+  background: #0f3460;
+  color: #e94560;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.btn--fn:hover {
+  background: #144080;
+}
+
+.btn--fn:active {
+  background: #1a4d99;
+}
+
+/* ── Operator buttons (÷ × − +) ── */
+.btn--op {
+  background: #e94560;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.btn--op:hover {
+  background: #f05070;
+}
+
+.btn--op:active {
+  background: #cc3a55;
+}
+
+.btn--op.active {
+  background: #ffffff;
+  color: #e94560;
+}
+
+/* ── Zero (wide) ── */
+.btn--zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* ── Equals ── */
+.btn--eq {
+  background: #e94560;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.btn--eq:hover {
+  background: #f05070;
+}
+
+.btn--eq:active {
+  background: #cc3a55;
+}
